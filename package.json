@@ -2,18 +2,37 @@
   "name": "growtopia-proxy",
   "version": "1.0.0",
   "description": "Growtopia Proxy with custom commands",
-  "main": "src/index.js",
+  "main": "index.js",
+  "bin": "index.js",
   "scripts": {
-    "start": "node src/index.js",
-    "dev": "nodemon src/index.js"
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "build": "pkg . --targets node18-win-x64 --output dist/dqymon-proxy.exe && cp node_modules/growtopia.js/growtopia-js.win32-x64-msvc.node dist/",
+    "build:diagnose": "pkg diagnose.js --targets node18-win-x64 --output dist/dqymon-diagnose.exe",
+    "build:all": "npm run build && npm run build:diagnose"
   },
-  "keywords": ["growtopia", "proxy"],
+  "pkg": {
+    "assets": [
+      "config/**/*",
+      "node_modules/growtopia.js/growtopia-js.win32-x64-msvc.node"
+    ],
+    "outputPath": "dist"
+  },
+  "keywords": [
+    "growtopia",
+    "proxy"
+  ],
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "dotenv": "^16.0.3"
+    "dotenv": "^16.0.3",
+    "growtopia.js": "^2.2.0"
   },
   "devDependencies": {
-    "nodemon": "^2.0.22"
+    "@yao-pkg/pkg": "^6.14.2",
+    "nodemon": "^3.1.14"
+  },
+  "optionalDependencies": {
+    "growtopia.js-win32-x64-msvc": "^2.2.0"
   }
 }
